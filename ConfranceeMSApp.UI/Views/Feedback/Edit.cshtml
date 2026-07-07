@@ -1,0 +1,71 @@
+﻿@model ConfranceeMSApp.BLL.DTOs.FeedbackDto
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@inject ConfranceeMSApp.BLL.Services.Interfaces.IEventService EventService
+@inject ConfranceeMSApp.BLL.Services.Interfaces.IPersonService PersonService
+
+@{
+    ViewData["Title"] = "Edit Feedback";
+
+    var events = await EventService.GetAllAsync();
+    var people = await PersonService.GetAllAsync();
+
+    var eventItems = events?.Select(e => new SelectListItem(e.Title, e.Id.ToString())) ?? Enumerable.Empty<SelectListItem>();
+    var personItems = people?.Select(p => new SelectListItem($"{p.FirstName} {p.LastName}", p.Id.ToString())) ?? Enumerable.Empty<SelectListItem>();
+    var ratingItems = Enumerable.Range(1, 5).Select(i => new SelectListItem($"{i} Stars", i.ToString(), i == Model.Rating));
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0" style="border-radius: 16px;">
+                <div class="card-header bg-warning text-dark py-3">
+                    <h4 class="mb-0">✏️ Edit Feedback Entry</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="form-group mb-3">
+                            <label asp-for="EventId" class="form-label font-weight-bold">Event</label>
+                            <select asp-for="EventId" asp-items="eventItems" class="form-select"></select>
+                            <span asp-validation-for="EventId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="PersonId" class="form-label font-weight-bold">Participant</label>
+                            <select asp-for="PersonId" asp-items="personItems" class="form-select"></select>
+                            <span asp-validation-for="PersonId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Rating" class="form-label font-weight-bold">Rating Score</label>
+                            <select asp-for="Rating" asp-items="ratingItems" class="form-select"></select>
+                            <span asp-validation-for="Rating" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Comment" class="form-label font-weight-bold">Comment Text</label>
+                            <textarea asp-for="Comment" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="Comment" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between pt-2">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-success px-4">Update Feedback</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

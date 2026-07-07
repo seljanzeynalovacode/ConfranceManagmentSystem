@@ -1,0 +1,60 @@
+﻿@model IEnumerable<ConfranceeMSApp.BLL.DTOs.EventTypeDto>
+
+@{
+    ViewData["Title"] = "Event Types";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="font-weight-bold text-dark mb-1">🏷️ Event Types</h2>
+            <p class="text-muted small mb-0">Manage conference formats (e.g., Workshop, Seminar, Webinar).</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary px-4 py-2" style="border-radius: 10px;">
+            + Add New Type
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0" style="border-radius: 16px; overflow: hidden;">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light text-uppercase fs-7 text-muted">
+                        <tr>
+                            <th class="ps-4 py-3">Type Name</th>
+                            <th class="py-3">Description</th>
+                            <th class="text-end pe-4 py-3">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4 py-3 font-weight-bold text-dark">
+                                        <span class="badge bg-soft-primary text-primary p-2">🏷️ @item.Name</span>
+                                    </td>
+                                    <td class="py-3 text-muted">@item.Description</td>
+                                    <td class="text-end pe-4 py-3">
+                                        <div class="btn-group gap-1">
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info" style="border-radius: 6px;">👁️ View</a>
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning" style="border-radius: 6px;">✏️ Edit</a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" style="border-radius: 6px;">🗑️ Delete</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="3" class="text-center py-5 text-muted">No event types found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

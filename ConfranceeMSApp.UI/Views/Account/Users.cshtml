@@ -1,0 +1,28 @@
+﻿@model List<ConfranceeMSApp.BLL.DTOs.UserDto>
+
+<div class="container mt-4">
+    <h2>👥 User Management (Role Assignment)</h2>
+    <table class="table table-bordered table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Operations</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.UserName</td>
+                    <td>@user.Email</td>
+                    <td>
+                        <a asp-action="AssignRole" asp-route-id="@user.Id" class="btn btn-sm btn-warning">
+                            🔑 Assign Role
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

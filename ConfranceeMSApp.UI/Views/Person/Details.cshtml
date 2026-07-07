@@ -1,0 +1,66 @@
+﻿@model ConfranceeMSApp.BLL.DTOs.PersonDto
+
+@{
+    ViewData["Title"] = "Person Details";
+}
+
+<h1>Person Details</h1>
+
+<div class="card">
+   <div class="card-header bg-info text-white">
+        <h5>@Model.FirstName @Model.LastName</h5>
+    </div>
+  <div class="card-body">
+ <dl class="row">
+          <dt class="col-sm-3">
+       @Html.DisplayNameFor(model => model.FirstName)
+            </dt>
+   <dd class="col-sm-9">
+           @Html.DisplayFor(model => model.FirstName)
+ </dd>
+
+     <dt class="col-sm-3">
+     @Html.DisplayNameFor(model => model.LastName)
+           </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.LastName)
+   </dd>
+
+      <dt class="col-sm-3">
+    @Html.DisplayNameFor(model => model.Email)
+          </dt>
+       <dd class="col-sm-9">
+          @Html.DisplayFor(model => model.Email)
+   </dd>
+
+    <dt class="col-sm-3">
+       @Html.DisplayNameFor(model => model.Phone)
+       </dt>
+    <dd class="col-sm-9">
+       @Html.DisplayFor(model => model.Phone)
+    </dd>
+
+ <dt class="col-sm-3">
+        @Html.DisplayNameFor(model => model.DateOfBirth)
+    </dt>
+   <dd class="col-sm-9">
+     @Html.DisplayFor(model => model.DateOfBirth)
+</dd>
+
+        <dt class="col-sm-3">
+      @Html.DisplayNameFor(model => model.Role)
+       </dt>
+     <dd class="col-sm-9">
+     <span class="badge bg-info">@Html.DisplayFor(model => model.Role)</span>
+      </dd>
+    </dl>
+   </div>
+</div>
+
+<hr />
+
+<div>
+   <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

@@ -1,0 +1,60 @@
+﻿@model ConfranceeMSApp.BLL.DTOs.NotificationDto
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@inject ConfranceeMSApp.BLL.Services.Interfaces.IEventService EventService
+
+@{
+    ViewData["Title"] = "Create Notification";
+    var events = await EventService.GetAllAsync();
+    var eventItems = events?.Select(e => new SelectListItem(e.Title, e.Id.ToString())) ?? Enumerable.Empty<SelectListItem>();
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0" style="border-radius: 16px;">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0">🔔 Send New Notification</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="EventId" class="form-label font-weight-bold">Select Related Event</label>
+                            <select asp-for="EventId" asp-items="eventItems" class="form-select">
+                                <option value="">-- Choose Existing Event --</option>
+                            </select>
+                            <span asp-validation-for="EventId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Message" class="form-label font-weight-bold">Notification Message</label>
+                            <textarea asp-for="Message" class="form-control" rows="4" placeholder="Type notification content here..."></textarea>
+                            <span asp-validation-for="Message" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="SentAt" class="form-label font-weight-bold">Schedule / Sent Time</label>
+                            <input asp-for="SentAt" type="datetime-local" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                            <span asp-validation-for="SentAt" class="text-danger small"></span>
+                        </div>
+
+                        <input type="hidden" asp-for="IsRead" value="false" />
+
+                        <div class="d-flex justify-content-between pt-2">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary px-4">Broadcast</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

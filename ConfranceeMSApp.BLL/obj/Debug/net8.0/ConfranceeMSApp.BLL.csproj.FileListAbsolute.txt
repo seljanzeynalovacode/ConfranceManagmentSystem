@@ -1,0 +1,15 @@
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\bin\Debug\net8.0\ConfranceeMSApp.BLL.deps.json
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\bin\Debug\net8.0\ConfranceeMSApp.BLL.dll
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\bin\Debug\net8.0\ConfranceeMSApp.BLL.pdb
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\bin\Debug\net8.0\ConfranceeMSApp.DAL.dll
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\bin\Debug\net8.0\ConfranceeMSApp.DAL.pdb
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\obj\Debug\net8.0\ConfranceeMSApp.BLL.csproj.AssemblyReference.cache
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\obj\Debug\net8.0\ConfranceeMSApp.BLL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\obj\Debug\net8.0\ConfranceeMSApp.BLL.AssemblyInfoInputs.cache
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\obj\Debug\net8.0\ConfranceeMSApp.BLL.AssemblyInfo.cs
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\obj\Debug\net8.0\ConfranceeMSApp.BLL.csproj.CoreCompileInputs.cache
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\obj\Debug\net8.0\Confranc.A3393CCD.Up2Date
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\obj\Debug\net8.0\ConfranceeMSApp.BLL.dll
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\obj\Debug\net8.0\refint\ConfranceeMSApp.BLL.dll
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\obj\Debug\net8.0\ConfranceeMSApp.BLL.pdb
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.BLL\obj\Debug\net8.0\ref\ConfranceeMSApp.BLL.dll

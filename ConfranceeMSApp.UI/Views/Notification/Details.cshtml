@@ -1,0 +1,40 @@
+﻿@model ConfranceeMSApp.BLL.DTOs.NotificationDto
+
+@inject ConfranceeMSApp.BLL.Services.Interfaces.IEventService EventService
+
+@{
+    ViewData["Title"] = "Notification Details";
+    var currentEvent = await EventService.GetByIdAsync(Guid.Parse(Model.EventId));
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0" style="border-radius: 16px;">
+                <div class="card-header bg-info text-white py-3">
+                    <h4 class="mb-0">ℹ️ Notification Announcement</h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-4">
+                        <span class="badge @(Model.IsRead ? "bg-light text-muted" : "bg-success text-white") mb-2">
+                            @(Model.IsRead ? "Read" : "Unread Announcement")
+                        </span>
+                        <h5 class="text-dark font-weight-bold mt-1">📅 Event: @(currentEvent?.Title ?? "General System")</h5>
+                        <small class="text-muted">🕒 Broadcast Date: @Model.SentAt.ToString("dd MMMM yyyy, HH:mm")</small>
+                    </div>
+
+                    <div class="p-3 bg-light rounded mb-4" style="border-left: 4px solid #0dcaf0; white-space: pre-line;">
+                        <span class="text-muted d-block small mb-1">Message body:</span>
+                        <p class="text-dark mb-0 font-italic">"@Model.Message"</p>
+                    </div>
+
+                    <hr class="text-muted" />
+                    <div class="d-flex justify-content-between pt-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning px-4">Edit Notice</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

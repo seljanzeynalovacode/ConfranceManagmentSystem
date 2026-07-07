@@ -1,0 +1,32 @@
+﻿using ConfranceeMSApp.DAL.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace ConfranceeMSApp.DAL.Configurations;
+
+public class InvitationConfiguration : IEntityTypeConfiguration<Invitation>
+{
+    public void Configure(EntityTypeBuilder<Invitation> builder)
+    {
+        builder.HasKey(i => i.Id);
+
+        builder.Property(i => i.Status)
+            .IsRequired()
+            .HasMaxLength(30);
+
+        builder.Property(i => i.SendAt)
+            .IsRequired();
+
+        // Eyni event üçün eyni insana ikinci dəfə invitation getməsin
+        builder.HasIndex(i => new { i.EventId, i.PersonId })
+            .IsUnique();
+
+        // Invitation (1) - (1) Participation
+        builder.HasOne(i => i.Participation)
+            .WithOne(p => p.Invitation)
+            .HasForeignKey<Participation>(p => p.InvitationId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // Event və Person tərəfi ilə əlaqələr artıq EventConfiguration/PersonConfiguration-da təyin olunub
+    }
+}

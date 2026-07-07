@@ -1,0 +1,40 @@
+﻿@model ConfranceeMSApp.BLL.DTOs.EventDto
+
+@{
+    ViewData["Title"] = "Delete Event";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-sm border-0" style="border-radius: 16px; border-top: 5px solid #dc2626 !important;">
+                <div class="card-header bg-transparent py-3">
+                    <h4 class="text-danger mb-0 font-weight-bold">⚠️ Cancel/Delete Event?</h4>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-muted">Are you sure you want to completely remove this scheduled event from the conference database?</p>
+                    <hr />
+
+                    <div class="mb-3">
+                        <span class="text-muted d-block small">Title:</span>
+                        <strong class="text-dark fs-5">@Model.Title</strong>
+                    </div>
+
+                    <div class="mb-4">
+                        <span class="text-muted d-block small">Scheduled For:</span>
+                        <span class="text-primary font-weight-bold">📅 @Model.Date.ToString("dd MMM yyyy, HH:mm")</span>
+                    </div>
+
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex justify-content-between mt-4 pt-2">
+                            <a asp-action="Index" class="btn btn-outline-secondary">No, Keep Event</a>
+                            <button type="submit" class="btn btn-danger px-4">Yes, Delete Permanently</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

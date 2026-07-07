@@ -1,0 +1,57 @@
+﻿@model ConfranceeMSApp.BLL.DTOs.EventDto
+
+@inject ConfranceeMSApp.BLL.Services.Interfaces.ILocationService LocationService
+@inject ConfranceeMSApp.BLL.Services.Interfaces.IEventTypeService EventTypeService
+@inject ConfranceeMSApp.BLL.Services.Interfaces.IOrganizerService OrganizerService
+
+@{
+    ViewData["Title"] = "Event Details";
+
+    var location = await LocationService.GetByIdAsync(Guid.Parse(Model.LocationId));
+    var eventType = await EventTypeService.GetByIdAsync(Guid.Parse(Model.EventTypeId));
+    var organizer = await OrganizerService.GetByIdAsync(Guid.Parse(Model.OrganizerId));
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0" style="border-radius: 16px;">
+                <div class="card-header bg-info text-white py-3">
+                    <h4 class="mb-0">ℹ️ Event Details</h4>
+                </div>
+                <div class="card-body p-4">
+                    <h3 class="text-dark font-weight-bold mb-3">@Model.Title</h3>
+                    <p class="text-secondary mb-4" style="white-space: pre-line;">@Model.Description</p>
+
+                    <hr />
+
+                    <div class="row small mb-3">
+                        <div class="col-sm-4 text-muted font-weight-bold">Date & Time:</div>
+                        <div class="col-sm-8 text-dark">📅 @Model.Date.ToString("dd MMMM yyyy, HH:mm")</div>
+                    </div>
+
+                    <div class="row small mb-3">
+                        <div class="col-sm-4 text-muted font-weight-bold">Venue Location:</div>
+                        <div class="col-sm-8 text-dark">📍 @(location?.Name ?? "Not Found") <br /><small class="text-muted">@location?.Address</small></div>
+                    </div>
+
+                    <div class="row small mb-3">
+                        <div class="col-sm-4 text-muted font-weight-bold">Event Type:</div>
+                        <div class="col-sm-8 text-dark">🏷️ @(eventType?.Name ?? "Not Found")</div>
+                    </div>
+
+                    <div class="row small mb-3">
+                        <div class="col-sm-4 text-muted font-weight-bold">Organizer:</div>
+                        <div class="col-sm-8 text-dark">👤 @(organizer?.FullName ?? "Not Found")</div>
+                    </div>
+
+                    <hr />
+                    <div class="d-flex justify-content-between pt-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning px-4">Edit Event</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

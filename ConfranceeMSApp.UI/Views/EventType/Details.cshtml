@@ -1,0 +1,35 @@
+﻿@model ConfranceeMSApp.BLL.DTOs.EventTypeDto
+
+@{
+    ViewData["Title"] = "Event Type Details";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0" style="border-radius: 16px;">
+                <div class="card-header bg-info text-white py-3" style="border-radius: 16px 16px 0 0;">
+                    <h4 class="mb-0">🏷️ Event Type Details</h4>
+                </div>
+                <div class="card-body p-4">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted font-weight-bold mb-3">Type Name:</dt>
+                        <dd class="col-sm-8 text-dark font-weight-bold mb-3">@Model.Name</dd>
+
+                        <dt class="col-sm-4 text-muted mb-3">Description:</dt>
+                        <dd class="col-sm-8 text-secondary mb-3">@Model.Description</dd>
+
+                        <dt class="col-sm-4 text-muted mb-3">System ID:</dt>
+                        <dd class="col-sm-8 text-muted mb-3"><small><code>@Model.Id</code></small></dd>
+                    </dl>
+
+                    <hr class="text-muted" />
+                    <div class="d-flex justify-content-between pt-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning px-4">Edit Type</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

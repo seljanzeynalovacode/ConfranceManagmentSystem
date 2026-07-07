@@ -1,0 +1,74 @@
+﻿@model ConfranceeMSApp.BLL.DTOs.InvitationDto
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using ConfranceeMSApp.DAL.Enums
+
+@inject ConfranceeMSApp.BLL.Services.Interfaces.IEventService EventService
+@inject ConfranceeMSApp.BLL.Services.Interfaces.IPersonService PersonService
+
+@{
+    ViewData["Title"] = "Send Invitation";
+
+    var events = await EventService.GetAllAsync();
+    var people = await PersonService.GetAllAsync();
+
+    // Sənin yazdığın o əla optimal idarəetmə hissəsi:
+    var eventItems = events?.Select(e => new SelectListItem(e.Title, e.Id.ToString())) ?? Enumerable.Empty<SelectListItem>();
+    var personItems = people?.Select(p => new SelectListItem($"{p.FirstName} {p.LastName}", p.Id.ToString())) ?? Enumerable.Empty<SelectListItem>();
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0" style="border-radius: 16px;">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0">✉️ Send New Invitation</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="EventId" class="form-label font-weight-bold">Select Event</label>
+                            <select asp-for="EventId" asp-items="eventItems" class="form-select">
+                                <option value="">-- Choose Existing Event --</option>
+                            </select>
+                            <span asp-validation-for="EventId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="PersonId" class="form-label font-weight-bold">Select Participant (Person)</label>
+                            <select asp-for="PersonId" asp-items="personItems" class="form-select">
+                                <option value="">-- Choose Person --</option>
+                            </select>
+                            <span asp-validation-for="PersonId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Status" class="form-label font-weight-bold">Invitation Status</label>
+                            <select asp-for="Status" asp-items="Html.GetEnumSelectList<InvitationStatus>()" class="form-select">
+                            </select>
+                            <span asp-validation-for="Status" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="SendAt" class="form-label font-weight-bold">Invitation Date</label>
+                            <input asp-for="SendAt" type="datetime-local" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                            <span asp-validation-for="SendAt" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between pt-2">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary px-4">Send Invitation</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

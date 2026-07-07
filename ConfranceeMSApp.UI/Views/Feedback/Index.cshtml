@@ -1,0 +1,84 @@
+﻿@model IEnumerable<ConfranceeMSApp.BLL.DTOs.FeedbackDto>
+
+@inject ConfranceeMSApp.BLL.Services.Interfaces.IEventService EventService
+@inject ConfranceeMSApp.BLL.Services.Interfaces.IPersonService PersonService
+
+@{
+    ViewData["Title"] = "Feedbacks";
+    var events = await EventService.GetAllAsync();
+    var people = await PersonService.GetAllAsync();
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="font-weight-bold text-dark mb-1">💬 Event Feedbacks</h2>
+            <p class="text-muted small mb-0">Review ratings and comments left by participants.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary px-4 py-2" style="border-radius: 10px;">
+            + Add New Feedback
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0" style="border-radius: 16px; overflow: hidden;">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light text-uppercase fs-7 text-muted">
+                        <tr>
+                            <th class="ps-4 py-3">Participant</th>
+                            <th class="py-3">Event</th>
+                            <th class="py-3">Rating</th>
+                            <th class="py-3">Comment</th>
+                            <th class="text-end pe-4 py-3">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                var person = people?.FirstOrDefault(p => p.Id.ToString() == item.PersonId);
+                                var currentEvent = events?.FirstOrDefault(e => e.Id.ToString() == item.EventId);
+
+                                <tr>
+                                    <td class="ps-4 py-3 font-weight-bold text-dark">
+                                        👤 @(person != null ? $"{person.FirstName} {person.LastName}" : "Unknown")
+                                    </td>
+                                    <td class="py-3 text-secondary">
+                                        📅 @(currentEvent?.Title ?? "Unknown Event")
+                                    </td>
+                                    <td class="py-3">
+                                        <span class="text-warning font-weight-bold">
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                @(i <= item.Rating ? "⭐" : "☆")
+                                            }
+                                        </span>
+                                        <span class="small text-muted">(@item.Rating/5)</span>
+                                    </td>
+                                    <td class="py-3 text-muted">
+                                        @(item.Comment?.Length > 40 ? item.Comment.Substring(0, 40) + "..." : item.Comment)
+                                    </td>
+                                    <td class="text-end pe-4 py-3">
+                                        <div class="btn-group gap-1">
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info" style="border-radius: 6px;">👁️ View</a>
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning" style="border-radius: 6px;">✏️ Edit</a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" style="border-radius: 6px;">🗑️ Delete</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">No feedbacks submitted yet.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

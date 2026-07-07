@@ -1,0 +1,49 @@
+﻿@model ConfranceeMSApp.BLL.DTOs.InvitationDto
+
+@inject ConfranceeMSApp.BLL.Services.Interfaces.IEventService EventService
+@inject ConfranceeMSApp.BLL.Services.Interfaces.IPersonService PersonService
+
+@{
+    ViewData["Title"] = "Invitation Details";
+
+    var currentEvent = await EventService.GetByIdAsync(Guid.Parse(Model.EventId));
+    var person = await PersonService.GetByIdAsync(Guid.Parse(Model.PersonId));
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0" style="border-radius: 16px;">
+                <div class="card-header bg-info text-white py-3">
+                    <h4 class="mb-0">ℹ️ Invitation Details</h4>
+                </div>
+                <div class="card-body p-4">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted mb-3">Participant:</dt>
+                        <dd class="col-sm-8 text-dark font-weight-bold mb-3">👤 @(person != null ? $"{person.FirstName} {person.LastName}" : "Unknown")</dd>
+
+                        <dt class="col-sm-4 text-muted mb-3">Email Address:</dt>
+                        <dd class="col-sm-8 text-secondary mb-3">📧 @(person?.Email ?? "No Email")</dd>
+
+                        <dt class="col-sm-4 text-muted mb-3">Target Event:</dt>
+                        <dd class="col-sm-8 text-dark mb-3">📅 @(currentEvent?.Title ?? "Unknown Event")</dd>
+
+                        <dt class="col-sm-4 text-muted mb-3">Sent Time:</dt>
+                        <dd class="col-sm-8 text-secondary mb-3">🕒 @Model.SendAt.ToString("dd MMMM yyyy, HH:mm")</dd>
+
+                        <dt class="col-sm-4 text-muted mb-3">Current Status:</dt>
+                        <dd class="col-sm-8 mb-3">
+                            <span class="badge bg-light text-primary p-2">@Model.Status</span>
+                        </dd>
+                    </dl>
+
+                    <hr class="text-muted" />
+                    <div class="d-flex justify-content-between pt-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning px-4">Change Status</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

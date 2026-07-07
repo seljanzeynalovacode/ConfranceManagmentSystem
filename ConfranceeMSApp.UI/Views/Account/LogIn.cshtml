@@ -1,0 +1,347 @@
+﻿@model ConfranceeMSApp.BLL.DTOs.LogInDto
+
+@{
+    Layout = null; // Bu səbəbdən artıq kənarda yox, tam mərkəzdə açılacaq!
+    ViewData["Title"] = "Login - Conference Management System";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #4f46e5;
+            --accent-color: #818cf8;
+            --light-color: #f8fafc;
+            --dark-color: #0f172a;
+            --error-color: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.15) 90%), #0b0f19;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 20px;
+        }
+
+        /* Arxa fondakı hərəkətli neon dairələr (Vizual zənginlik üçün) */
+        .bg-circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            filter: blur(80px);
+            opacity: 0.3;
+        }
+
+        .circle-1 {
+            top: -10%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+        }
+
+        .circle-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+       
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .login-header {
+            padding: 40px 40px 20px 40px;
+            text-align: center;
+        }
+
+        .login-icon-box {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(79, 70, 229, 0.1));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px auto;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .login-header h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--dark-color);
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .login-header p {
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        .login-body {
+            padding: 20px 40px 40px 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                color: #334155;
+                font-weight: 600;
+                font-size: 0.88rem;
+            }
+
+        .input-icon-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--dark-color);
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+            .form-control:focus {
+                outline: none;
+                border-color: var(--primary-color);
+                background-color: #fff;
+                box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+            }
+
+                .form-control:focus + .input-icon {
+                    opacity: 1;
+                    filter: grayscale(0%);
+                }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 24px 0;
+            font-size: 0.88rem;
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-check-input {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+
+        .form-check-label {
+            cursor: pointer;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .forgot-password {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+            .forgot-password:hover {
+                color: var(--secondary-color);
+            }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+
+            .btn-login:hover {
+                box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+                filter: brightness(1.05);
+            }
+
+            .btn-login:active {
+                transform: scale(0.98);
+            }
+
+        .error-message {
+            background-color: #fef2f2;
+            color: #991b1b;
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #fca5a5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .validation-error {
+            color: var(--error-color);
+            font-size: 0.82rem;
+            margin-top: 6px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .login-footer {
+            background-color: #f8fafc;
+            padding: 24px 40px;
+            text-align: center;
+            border-top: 1px solid #f1f5f9;
+        }
+
+            .login-footer p {
+                margin: 0;
+                color: #64748b;
+                font-size: 0.88rem;
+            }
+
+            .login-footer a {
+                color: var(--primary-color);
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+                .login-footer a:hover {
+                    color: var(--secondary-color);
+                    text-decoration: underline;
+                }
+    </style>
+</head>
+<body>
+
+    <div class="bg-circles">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-icon-box">🎓</div>
+                <h1>Conference</h1>
+                <p>Management System</p>
+            </div>
+
+            <div class="login-body">
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="error-message">
+                        <span>⚠️</span>
+                        <span>@Html.Raw(ViewData.ModelState.Values.FirstOrDefault()?.Errors.FirstOrDefault()?.ErrorMessage ?? "Please check your input")</span>
+                    </div>
+                }
+
+                <form asp-action="LogIn" method="post" novalidate>
+                    <div class="form-group">
+                        <label asp-for="UserName">Username</label>
+                        <div class="input-icon-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input asp-for="UserName" type="text" class="form-control" placeholder="Enter your username" required />
+                        </div>
+                        <span asp-validation-for="UserName" class="validation-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Password">Password</label>
+                        <div class="input-icon-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" required />
+                        </div>
+                        <span asp-validation-for="Password" class="validation-error"></span>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <div class="form-check">
+                            <input asp-for="RememberMe" type="checkbox" class="form-check-input" id="rememberMe" />
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        
+                    </div>
+
+                    <button type="submit" class="btn-login">Login</button>
+                </form>
+            </div>
+
+            <div class="login-footer">
+                <p>Don't have an account? <a asp-action="SignUp">Sign up here</a></p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

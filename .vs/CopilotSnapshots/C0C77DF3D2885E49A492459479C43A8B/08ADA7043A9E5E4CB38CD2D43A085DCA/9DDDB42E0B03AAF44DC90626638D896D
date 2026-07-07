@@ -1,0 +1,39 @@
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using ConfranceeMSApp.DAL.Entities;
+using ConfranceeMSApp.DAL.Configurations;
+
+namespace ConfranceeMSApp.DAL.Data;
+
+public class ConfranceDbContext : IdentityDbContext
+{
+    public ConfranceDbContext(DbContextOptions<ConfranceDbContext> options) : base(options)
+    {
+    }
+
+    public DbSet<Person> People { get; set; }
+    public DbSet<Organizer> Organizers { get; set; }
+    public DbSet<Location> Locations { get; set; }
+    public DbSet<EventType> EventTypes { get; set; }
+    public DbSet<Event> Events { get; set; }
+    public DbSet<Participation> Participations { get; set; }
+    public DbSet<Invitation> Invitations { get; set; }
+    public DbSet<Notification> Notifications { get; set; }
+    public DbSet<Feedback> Feedbacks { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        // Apply all configurations
+        modelBuilder.ApplyConfiguration(new PersonConfiguration());
+        modelBuilder.ApplyConfiguration(new OrganizerConfiguration());
+        modelBuilder.ApplyConfiguration(new LocationConfiguration());
+        modelBuilder.ApplyConfiguration(new EventTypeConfiguration());
+        modelBuilder.ApplyConfiguration(new EventConfiguration());
+        modelBuilder.ApplyConfiguration(new InvitationConfiguration());
+        modelBuilder.ApplyConfiguration(new ParticipationConfiguration());
+        modelBuilder.ApplyConfiguration(new NotificationConfiguration());
+        modelBuilder.ApplyConfiguration(new FeedbackConfiguration());
+    }
+}

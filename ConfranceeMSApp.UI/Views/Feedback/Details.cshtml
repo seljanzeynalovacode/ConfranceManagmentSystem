@@ -1,0 +1,50 @@
+﻿@model ConfranceeMSApp.BLL.DTOs.FeedbackDto
+
+@inject ConfranceeMSApp.BLL.Services.Interfaces.IEventService EventService
+@inject ConfranceeMSApp.BLL.Services.Interfaces.IPersonService PersonService
+
+@{
+    ViewData["Title"] = "Feedback Details";
+    var currentEvent = await EventService.GetByIdAsync(Guid.Parse(Model.EventId));
+    var person = await PersonService.GetByIdAsync(Guid.Parse(Model.PersonId));
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0" style="border-radius: 16px;">
+                <div class="card-header bg-info text-white py-3">
+                    <h4 class="mb-0">ℹ️ Feedback Review</h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-4">
+                        <h5 class="text-dark font-weight-bold mb-1">📅 Event: @(currentEvent?.Title ?? "Unknown Event")</h5>
+                        <p class="text-muted small">Submitted by: 👤 @(person != null ? $"{person.FirstName} {person.LastName}" : "Anonymous User")</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <span class="text-muted d-block small">Participant Score Evaluation:</span>
+                        <span class="text-warning fs-4">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                @(i <= Model.Rating ? "⭐" : "☆")
+                            }
+                        </span>
+                        <strong class="text-dark ms-1">(@Model.Rating / 5)</strong>
+                    </div>
+
+                    <div class="p-3 bg-light rounded mb-4" style="border-left: 4px solid #0dcaf0; white-space: pre-line;">
+                        <span class="text-muted d-block small mb-1">Comment left:</span>
+                        <p class="text-dark mb-0 font-italic">"@Model.Comment"</p>
+                    </div>
+
+                    <hr class="text-muted" />
+                    <div class="d-flex justify-content-between pt-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning px-4">Edit Review</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

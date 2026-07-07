@@ -1,0 +1,14 @@
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\bin\Debug\net8.0\ConfranceeMSApp.DAL.deps.json
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\bin\Debug\net8.0\ConfranceeMSApp.DAL.runtimeconfig.json
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\bin\Debug\net8.0\ConfranceeMSApp.DAL.dll
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\bin\Debug\net8.0\ConfranceeMSApp.DAL.pdb
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.csproj.AssemblyReference.cache
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.AssemblyInfoInputs.cache
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.AssemblyInfo.cs
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.csproj.CoreCompileInputs.cache
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.dll
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\obj\Debug\net8.0\refint\ConfranceeMSApp.DAL.dll
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.pdb
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.genruntimeconfig.cache
+C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\obj\Debug\net8.0\ref\ConfranceeMSApp.DAL.dll

@@ -1,0 +1,35 @@
+﻿@model ConfranceeMSApp.BLL.DTOs.NotificationDto
+
+@{
+    ViewData["Title"] = "Delete Notification";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-sm border-0" style="border-radius: 16px; border-top: 5px solid #dc2626 !important;">
+                <div class="card-header bg-transparent py-3">
+                    <h4 class="text-danger mb-0 font-weight-bold">⚠️ Delete Notification?</h4>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-muted">Are you sure you want to permanently delete this broadcast notification? Users will no longer see it.</p>
+                    <hr />
+
+                    <div class="p-3 bg-light rounded mb-3">
+                        <small class="text-muted d-block">Message preview:</small>
+                        <span class="text-dark">@Model.Message</span>
+                    </div>
+
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex justify-content-between mt-4 pt-2">
+                            <a asp-action="Index" class="btn btn-outline-secondary">No, Cancel</a>
+                            <button type="submit" class="btn btn-danger px-4">Yes, Delete Notice</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

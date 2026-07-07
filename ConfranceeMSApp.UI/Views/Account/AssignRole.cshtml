@@ -1,0 +1,35 @@
+﻿@model ConfranceeMSApp.BLL.DTOs.UserRoleDto
+
+<div class="container mt-5" style="max-width: 500px;">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Assign Roles to User</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="AssignRole" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-group mb-3">
+                    <label class="form-label font-weight-bold">Select Roles:</label>
+
+                    @foreach (var role in Model.Roles)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="SelectedRole" value="@role"
+                                   id="role_@role" @(Model.SelectedRole != null && Model.SelectedRole.Contains(role) ? "checked" : "") />
+                            <label class="form-check-label" for="role_@role">
+                                @role
+                            </label>
+                        </div>
+                    }
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">Save Changes</button>
+                    <a asp-action="Users" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
