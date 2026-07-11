@@ -76,6 +76,8 @@ namespace ConfranceeMSApp.UI
                 name: "default",
                 pattern: "{controller=Account}/{action=LogIn}/{id?}");
             app.MapHub<ChatHub>("/chatHub");
+
+
             app.Run();
         }
     }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ConfranceeMSApp.UI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1bbe72c2c66fe5501f74d5abc2a6b4488abe743a")]
 [assembly: System.Reflection.AssemblyProductAttribute("ConfranceeMSApp.UI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ConfranceeMSApp.UI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

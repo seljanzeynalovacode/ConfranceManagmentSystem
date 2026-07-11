@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace ConfranceeMSApp.DAL.Migrations
 {
     [DbContext(typeof(ConfranceDbContext))]
-    [Migration("20260703111413_initialCreate")]
-    partial class initialCreate
+    [Migration("20260711113114_initDb")]
+    partial class initDb
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

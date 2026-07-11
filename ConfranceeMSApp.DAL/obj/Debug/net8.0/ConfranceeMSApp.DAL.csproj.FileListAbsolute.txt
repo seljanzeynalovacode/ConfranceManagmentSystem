@@ -12,3 +12,18 @@ C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSAp
 C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.pdb
 C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.genruntimeconfig.cache
 C:\Users\ACER\Documents\Code Academy\ConfranseSys\ConfranceeMSApp\ConfranceeMSApp.DAL\obj\Debug\net8.0\ref\ConfranceeMSApp.DAL.dll
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\bin\Debug\net8.0\ConfranceeMSApp.DAL.deps.json
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\bin\Debug\net8.0\ConfranceeMSApp.DAL.runtimeconfig.json
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\bin\Debug\net8.0\ConfranceeMSApp.DAL.dll
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\bin\Debug\net8.0\ConfranceeMSApp.DAL.pdb
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.csproj.AssemblyReference.cache
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.AssemblyInfoInputs.cache
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.AssemblyInfo.cs
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.csproj.CoreCompileInputs.cache
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.sourcelink.json
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.dll
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\obj\Debug\net8.0\refint\ConfranceeMSApp.DAL.dll
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.pdb
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\obj\Debug\net8.0\ConfranceeMSApp.DAL.genruntimeconfig.cache
+C:\Users\seljanaz\Source\Repos\ConfranceManagmentSystem\ConfranceeMSApp.DAL\obj\Debug\net8.0\ref\ConfranceeMSApp.DAL.dll

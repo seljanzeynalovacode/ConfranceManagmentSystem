@@ -23,6 +23,7 @@ public class AccountService : IAccountService
         if (await _roleManager.RoleExistsAsync(role))
             return false;
 
+
         var result = await _roleManager.CreateAsync(new IdentityRole(role));
         return result.Succeeded;
     }
@@ -220,20 +221,36 @@ public class AccountService : IAccountService
     {
         if (signupDto.Password != signupDto.ConfirmPassword)
         {
-            return false; // Passwords do not match
+            return false;
         }
+
         var existingUser = await _userManager.FindByEmailAsync(signupDto.Email);
         if (existingUser != null)
         {
-            return false; // User already exists
+            return false;
         }
+
         var username = signupDto.Email.Split("@")[0];
         var user = new IdentityUser
         {
             UserName = username,
             Email = signupDto.Email
         };
+
         var result = await _userManager.CreateAsync(user, signupDto.Password);
+
+        if (result.Succeeded)
+        {
+            // 1. Məntiqləri ləğv edirik: Əgər "Admin" rolu bazada yoxdursa, yaradırıq
+            if (!await _roleManager.RoleExistsAsync("Admin"))
+            {
+                await _roleManager.CreateAsync(new IdentityRole("Admin"));
+            }
+
+            // 2. Qeydiyyatdan keçən HƏR KƏSƏ birbaşa Admin rolu veririk
+            await _userManager.AddToRoleAsync(user, "Admin");
+        }
+
         return result.Succeeded;
     }
 
