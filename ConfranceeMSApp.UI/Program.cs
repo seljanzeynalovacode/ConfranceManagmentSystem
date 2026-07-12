@@ -52,6 +52,7 @@ namespace ConfranceeMSApp.UI
             builder.Services.AddScoped<IFeedbackService, FeedbackService>();
             builder.Services.AddScoped<ILocationService, LocationService>();
             builder.Services.AddScoped<INotificationService, NotificationService>();
+            builder.Services.AddScoped<IEmailSenderService, EmailService>();
 
             builder.Services.AddSignalR();
 

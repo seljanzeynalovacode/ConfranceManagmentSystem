@@ -1,8 +1,0 @@
-﻿namespace ConfranceeMSApp.BLL.DTOs;
-
-public record NotificationDto : BaseDto
-{
-    public int EventId { get; set; }
-    public string Message { get; set; } = string.Empty;
-    public DateTime SentAt { get; set; }
-}

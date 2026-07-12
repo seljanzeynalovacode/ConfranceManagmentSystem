@@ -32,21 +32,29 @@ public class EventController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(EventDto dto)
     {
+        // 1. Controller validasiyasını keçmək üçün bunları silirik
         ModelState.Remove("Id");
+        ModelState.Remove("LocationName");
+
         if (!ModelState.IsValid)
         {
-            foreach (var item in ModelState)
-            {
-                Console.WriteLine(item.Key);
-                foreach (var error in item.Value.Errors)
-                {
-                    Console.WriteLine(error.ErrorMessage);
-                }
-            }
             return View(dto);
         }
-        await _eventService.AddAsync(dto);
-        return RedirectToAction(nameof(Index));
+
+        try
+        {
+            // 2. ⚠️ ƏSAS HƏLL: SQL-in yeni məkan yaratmağa çalışıb xəta verməməsi üçün
+            // LocationName daxilindəki boş (null) dəyəri təmizləyirik.
+            dto.LocationName = null!;
+
+            await _eventService.AddAsync(dto);
+            return RedirectToAction(nameof(Index));
+        }
+        catch (Exception ex)
+        {
+            ModelState.AddModelError(string.Empty, $"Database error: {ex.Message}");
+            return View(dto);
+        }
     }
 
     // GET: Event/Details/{id}

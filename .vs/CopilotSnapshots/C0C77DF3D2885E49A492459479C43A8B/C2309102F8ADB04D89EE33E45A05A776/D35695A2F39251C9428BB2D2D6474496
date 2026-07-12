@@ -1,1 +1,0 @@
-﻿@model IEnumerable<ConfranceeMSApp.BLL.DTOs.OrganizerDto>
