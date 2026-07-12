@@ -1,6 +1,6 @@
-# 📑 ConfranceeMSApp (Conference Management System)
+# 📑 ConferenceMSApp (Conference Management System)
 
-A modern, secure, and robust **Conference Management System** built using ASP.NET Core MVC. This application follows enterprise-level design patterns and a strict 3-Layer Clean Architecture to achieve ultimate maintainability, decoupling, and structural flexibility. It features comprehensive role-based access flows and real-time synchronization pipelines.
+A modern, secure, and robust **Conference Management System** built using ASP.NET Core MVC. This application follows enterprise-level design patterns and a strict 3-Layer Clean Architecture to achieve ultimate maintainability, decoupling, and structural flexibility. It features comprehensive role-based access flows, email notification systems, and real-time synchronization pipelines.
 
 ---
 
@@ -8,7 +8,8 @@ A modern, secure, and robust **Conference Management System** built using ASP.NE
 
 - **Role-Based Access Control (RBAC):** Native integration with ASP.NET Core Identity managing user lifecycles, authentication cookies, and secure endpoints across custom internal tiers: `Admin`, `Teacher`, `Student`, and `Guest`.
 - **Event & Invitation Lifecycle Tracking:** Full multi-tier CRUD actions enabling generation of events linked with transparent location tracking, nested relational object mapping, and specialized visual cards.
-- **SignalR Real-Time Chat Workspace:** Live internal workspace chat system driven by scalable `SignalR Hubs`, allowing synchronous message broad-casting across diverse browser clients natively without manual refresh overhead.
+- **Automated SMTP Email Notifications:** Integrated background mail server configuration setup capable of broadcasting transaction responses, event updates, and alerts instantly across participant address listings.
+- **SignalR Real-Time Chat Workspace:** Live internal workspace chat system driven by scalable `SignalR Hubs`, allowing synchronous message broadcasting across diverse browser clients natively without manual refresh overhead.
 - **Architectural Data Separation:** Strict boundary control using specific Data Transfer Objects (DTOs) decoupling database entity domains from frontend workflows.
 
 ---
@@ -19,6 +20,7 @@ A modern, secure, and robust **Conference Management System** built using ASP.NE
 * **Backend Runtime:** .NET 8.0 (C#)
 * **Architectural Blueprint:** ASP.NET Core MVC (Model-View-Controller)
 * **Real-Time Layer:** Microsoft ASP.NET Core SignalR
+* **Notification Layer:** SMTP Mail Server Integration (Google App Password Secured)
 
 ### Database & Relational Mapping
 * **Database Engine:** Microsoft SQL Server
@@ -36,23 +38,22 @@ A modern, secure, and robust **Conference Management System** built using ASP.NE
 The codebase strictly utilizes a decoupled layer distribution topology ensuring clear separation of concerns across infrastructure components:
 
 ```text
-ConfranceeMSApp/
-├── ConfranceeMSApp.DAL/          # Data Access Layer (Infrastructure Core)
-│   ├── Data/                     # ConfranceDbContext.cs (EF Database Context)
+ConferenceMSApp/
+├── ConferenceMSApp.DAL/          # Data Access Layer (Infrastructure Core)
+│   ├── Data/                     # ConferenceDbContext.cs (EF Database Context)
 │   ├── Entities/                 # Domain Entity Models (Event, Invitation, ChatMessage, Location)
 │   └── Repository/               # Generic Abstraction & Implementation Blocks
 │
-├── ConfranceeMSApp.BLL/          # Business Logic Layer (Application Core)
+├── ConferenceMSApp.BLL/          # Business Logic Layer (Application Core)
 │   ├── DTOs/                     # Secure Data Transfer Objects (InvitationDto, LocationDto)
 │   ├── Mapper/                   # AutoMapper Rules (CustomProfile.cs mappings)
-│   └── Services/                 # Business Operations & Core Application Logic
+│   └── Services/                 # Business Operations & Core Application Logic (EmailSender, Events)
 │
-└── ConfranceeMSApp.UI/           # Presentation Layer (Web Client UI)
+└── ConferenceMSApp.UI/           # Presentation Layer (Web Client UI)
     ├── Controllers/              # Routing Components (InvitationController, ChatController)
     ├── Hubs/                     # Real-Time Routing Pipelines (ChatHub.cs)
     ├── Views/                    # Razor View Pages (Chat/Index, Invitation/Details)
     └── wwwroot/                  # Client-Side Assets (CSS, JavaScript, Media)
-```
 ## ⚙️ Getting Started & Installation
 
 SDK: .NET 8.0 SDK or newer installed on your machine.
